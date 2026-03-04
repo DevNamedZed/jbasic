@@ -1,0 +1,25 @@
+enum SystemCommandType {
+    Screen = 'Screen',
+    Color = 'Color',
+    Locate = 'Locate',
+    Line = 'Line',
+    Circle = 'Circle',
+    Paint = 'Paint',
+    Pset = 'Pset',
+    Palette = 'Palette',
+    Sound = 'Sound',
+    Play = 'Play',
+    Beep = 'Beep',
+    Width = 'Width',
+    View = 'View',
+    Window = 'Window',
+    Get = 'Get',
+    Put = 'Put',
+    Write = 'Write',
+    Sleep = 'Sleep',
+    Randomize = 'Randomize',
+    Poke = 'Poke',
+    Preset = 'Preset',
+}
+
+export default SystemCommandType;

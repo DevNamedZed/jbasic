@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jbasic IDE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230000aa'/><text x='4' y='24' font-family='monospace' font-size='24' font-weight='bold' fill='%23ffff55'>Q</text></svg>">
+</head>
+<body>
+    <!-- Menu Bar -->
+    <div id="menubar">
+        <div class="menu-group">
+            <span class="menu-title">File</span>
+            <div class="menu-dropdown">
+                <button id="new-btn" class="menu-item"><span class="menu-key">Ctrl+N</span>New Program</button>
+                <button id="open-btn" class="menu-item"><span class="menu-key">Ctrl+O</span>Open...</button>
+                <button id="save-btn" class="menu-item"><span class="menu-key">Ctrl+S</span>Save As...</button>
+            </div>
+        </div>
+        <div class="menu-group">
+            <span class="menu-title">Run</span>
+            <div class="menu-dropdown">
+                <button id="run-btn-menu" class="menu-item"><span class="menu-key">F5</span>Start</button>
+                <button id="debug-btn-menu" class="menu-item"><span class="menu-key">F8</span>Debug</button>
+                <button id="stop-btn-menu" class="menu-item"><span class="menu-key">Esc</span>Stop</button>
+            </div>
+        </div>
+        <div class="menu-group">
+            <span class="menu-title">View</span>
+            <div class="menu-dropdown" id="theme-dropdown"></div>
+        </div>
+        <div class="menu-group">
+            <span class="menu-title">Examples</span>
+            <div class="menu-dropdown" id="examples-dropdown"></div>
+        </div>
+        <!-- Retro menus (hidden by default, shown in retro mode) -->
+        <div class="menu-group retro-menu">
+            <span class="menu-title">Edit</span>
+            <div class="menu-dropdown">
+                <button id="retro-undo" class="menu-item">Undo</button>
+                <div class="menu-separator"></div>
+                <button id="retro-cut" class="menu-item"><span class="menu-key">Ctrl+X</span>Cut</button>
+                <button id="retro-copy" class="menu-item"><span class="menu-key">Ctrl+C</span>Copy</button>
+                <button id="retro-paste" class="menu-item"><span class="menu-key">Ctrl+V</span>Paste</button>
+                <div class="menu-separator"></div>
+                <button id="retro-new-sub" class="menu-item">New SUB...</button>
+                <button id="retro-new-func" class="menu-item">New FUNCTION...</button>
+            </div>
+        </div>
+        <div class="menu-group retro-menu">
+            <span class="menu-title">Search</span>
+            <div class="menu-dropdown">
+                <button id="retro-find" class="menu-item"><span class="menu-key">Ctrl+F</span>Find...</button>
+                <button id="retro-repeat-find" class="menu-item"><span class="menu-key">F3</span>Repeat Last Find</button>
+                <button id="retro-replace" class="menu-item"><span class="menu-key">Ctrl+H</span>Change...</button>
+            </div>
+        </div>
+        <div class="menu-group retro-menu">
+            <span class="menu-title">Debug</span>
+            <div class="menu-dropdown">
+                <button id="retro-step" class="menu-item"><span class="menu-key">F10</span>Step</button>
+                <button id="retro-proc-step" class="menu-item"><span class="menu-key">F8</span>Procedure Step</button>
+                <button id="retro-toggle-bp" class="menu-item"><span class="menu-key">F9</span>Toggle Breakpoint</button>
+                <button id="retro-clear-bp" class="menu-item">Clear All Breakpoints</button>
+            </div>
+        </div>
+        <div class="menu-group retro-menu">
+            <span class="menu-title">Options</span>
+            <div class="menu-dropdown">
+                <button id="retro-syntax" class="menu-item">&check; Syntax Checking</button>
+                <button id="retro-settings" class="menu-item">Editor Settings...</button>
+            </div>
+        </div>
+        <div class="menu-group retro-menu">
+            <span class="menu-title">Help</span>
+            <div class="menu-dropdown">
+                <button id="retro-about" class="menu-item">About</button>
+                <button id="retro-shortcuts" class="menu-item">Keyboard Shortcuts</button>
+            </div>
+        </div>
+        <div class="menu-spacer"></div>
+        <div class="toolbar-actions">
+            <button id="run-btn" class="action-btn run-btn" title="Run (F5)">&#9654; Run</button>
+            <button id="debug-btn" class="action-btn debug-start-btn" title="Debug (F8)">&#9881; Debug</button>
+            <button id="stop-btn" class="action-btn stop-btn" title="Stop (Esc)" disabled>&#9632; Stop</button>
+            <span class="toolbar-sep"></span>
+            <button id="continue-btn" class="action-btn" title="Continue (F5)" disabled>&#9654;&#9654;</button>
+            <button id="step-over-btn" class="action-btn" title="Step Over (F10)" disabled>&#8631;</button>
+            <button id="step-into-btn" class="action-btn" title="Step Into (F11)" disabled>&#8615;</button>
+            <button id="step-out-btn" class="action-btn" title="Step Out (Shift+F11)" disabled>&#8613;</button>
+            <span class="toolbar-sep"></span>
+            <button id="fullscreen-btn" class="action-btn" title="Fullscreen">&#9723;</button>
+        </div>
+    </div>
+
+    <!-- Main content area -->
+    <div id="main-content">
+        <!-- Activity bar (leftmost) -->
+        <div id="activity-bar"></div>
+
+        <!-- Sidebar (collapsible) -->
+        <div id="sidebar" style="display:none;"></div>
+
+        <!-- Editor (left) -->
+        <div id="editor-container">
+            <div class="panel-header">
+                <span class="panel-title" id="editor-title">Untitled.bas</span>
+            </div>
+            <div id="tab-bar"></div>
+            <div id="breadcrumbs"></div>
+            <div class="panel-body" id="editor-body"></div>
+            <div id="symbol-browser"></div>
+        </div>
+
+        <!-- Resizer -->
+        <div id="resizer"></div>
+
+        <!-- Output side (right) -->
+        <div id="output-side">
+            <div id="output-container">
+                <div class="panel-header">
+                    <span class="panel-title">Output</span>
+                    <button id="clear-output-btn" class="panel-btn" title="Clear output">Clear</button>
+                </div>
+                <div class="panel-body" id="output-body"></div>
+                <canvas id="graphics-canvas" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; image-rendering:pixelated;"></canvas>
+            </div>
+            <div id="immediate-container">
+                <div class="panel-header">
+                    <span class="panel-title">Immediate</span>
+                </div>
+                <div class="panel-body" id="immediate-body"></div>
+            </div>
+        </div>
+
+        <!-- Debug panel (right side, hidden by default) -->
+        <div id="debug-panel-container" style="display:none;"></div>
+    </div>
+
+    <!-- Retro function key bar (hidden by default) -->
+    <div id="retro-key-bar"></div>
+
+    <!-- Status bar -->
+    <div id="status-bar">
+        <span id="status-cursor">Ln 1, Col 1</span>
+        <span class="status-sep"></span>
+        <span id="status-mode">SCREEN 0</span>
+        <span class="status-sep"></span>
+        <span id="status-run">Ready</span>
+        <span class="status-spacer"></span>
+        <span id="status-notification" class="status-notification"></span>
+        <span id="status-eol" class="status-indicator">LF</span>
+        <span class="status-sep"></span>
+        <span id="status-encoding" class="status-indicator">UTF-8</span>
+        <span class="status-sep"></span>
+        <span id="status-language" class="status-indicator">QBasic</span>
+        <span class="status-sep"></span>
+        <span class="status-hint">F5=Run  F8=Debug  F10=Step  Esc=Stop</span>
+    </div>
+
+    <script src="bundle.js"></script>
+</body>
+</html>

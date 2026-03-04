@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jbasic</title>
+    <style>
+        :root {
+            --bg: #000;
+            --fg: #ccc;
+            --accent: #55ff55;
+            --btn-bg: #333;
+            --btn-hover: #555;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%; height: 100%;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 14px;
+            overflow: hidden;
+        }
+        #embed-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+        }
+        #embed-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            background: #111;
+            border-bottom: 1px solid #333;
+            flex-shrink: 0;
+        }
+        #run-btn {
+            padding: 3px 12px;
+            background: #2a6e2a;
+            color: #fff;
+            border: 1px solid #4a4;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        #run-btn:hover { background: #3a8e3a; }
+        #run-btn:disabled { opacity: 0.5; cursor: default; }
+        #stop-btn {
+            padding: 3px 12px;
+            background: #8b2222;
+            color: #fff;
+            border: 1px solid #c44;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        #stop-btn:hover { background: #b33; }
+        #stop-btn:disabled { opacity: 0.5; cursor: default; }
+        #embed-status {
+            color: #888;
+            font-size: 12px;
+            margin-left: auto;
+        }
+        #embed-brand {
+            color: #555;
+            font-size: 11px;
+            text-decoration: none;
+        }
+        #embed-brand:hover { color: #888; }
+        #output-area {
+            flex: 1;
+            position: relative;
+            overflow: auto;
+        }
+        #output {
+            padding: 6px 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 100%;
+        }
+        .output-error { color: #ff5555; }
+        #graphics-canvas {
+            display: none;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            image-rendering: pixelated;
+        }
+        /* Input prompt */
+        .input-line {
+            display: flex;
+            align-items: center;
+        }
+        .input-line input {
+            background: transparent;
+            color: var(--fg);
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: inherit;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="embed-container">
+        <div id="embed-toolbar">
+            <button id="run-btn" title="Run">&#9654; Run</button>
+            <button id="stop-btn" title="Stop" disabled>&#9632; Stop</button>
+            <span id="embed-status">Ready</span>
+            <a id="embed-brand" href="https://github.com" target="_blank" rel="noopener">jbasic</a>
+        </div>
+        <div id="output-area">
+            <div id="output"></div>
+            <canvas id="graphics-canvas"></canvas>
+        </div>
+    </div>
+    <script src="embed-bundle.js"></script>
+</body>
+</html>
